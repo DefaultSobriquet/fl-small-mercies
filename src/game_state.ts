@@ -130,6 +130,7 @@ export class GameState {
     public currentStorylet: UnknownStorylet | IStorylet = new UnknownStorylet();
 
     public actionsLeft = 0;
+    public actionsCap = 20;
 
     private qualities: Map<string, Map<string, Quality>> = new Map();
     private qualityIdMapping: Map<number, Quality> = new Map();
@@ -298,6 +299,8 @@ export class GameStateController {
         if (response.actions !== this.state.actionsLeft) {
             // @ts-ignore: There is hell and then there is writing types for external APIs
             this.state.actionsLeft = response.actions;
+            // @ts-ignore: There is hell and then there is writing types for external APIs
+            this.state.actionsCap = response.actionBankSize;
             this.triggerListeners(StateChangeTypes.ActionsCountChanged, this.state.actionsLeft);
         }
     }

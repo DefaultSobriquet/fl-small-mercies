@@ -178,6 +178,10 @@ const SETTINGS_SCHEMA: SettingsSchema = [
                 description: "Introduce obnoxious negation into 'Steward of the Discordance' challenges.",
                 default: false,
             },
+            action_cap_notifs: {
+                description: "Notify you when your actions have been fully refreshed.",
+                default: false
+            }
         },
     },
     {

@@ -199,6 +199,13 @@ class FLSettingsFrontend {
                     input.setAttribute("id", settingId);
                     input.setAttribute("type", "checkbox");
                     input.checked = this.settings[settingId] as boolean;
+
+                    // This additionally adds a notification request for action_cap_notifs.
+                    // FIXME: Settings page probably shouldn't have a hardcoded constant here.
+                    if (settingId == 'action_cap_notifs'){
+                        input.addEventListener("click", (_ev) => this.requestNotifs())
+                    }
+
                     input.addEventListener("click", (_ev) => this.saveState());
 
                     label.appendChild(input);
@@ -237,6 +244,26 @@ class FLSettingsFrontend {
         containerDiv.appendChild(listContainer);
 
         return containerDiv;
+    }
+
+    requestNotifs() {
+        const rootNode = document.querySelector(`div[custom-settings="${this.extensionId}"]`);
+
+        if(rootNode){
+            // FIXME: Again, really bad practice to manually code this specific notif check in.
+            const actionCapButton = (rootNode.querySelector("input[id=action_cap_notifs]") as HTMLInputElement);
+            const enabled = actionCapButton?.checked;
+
+            if (!enabled) return;
+            if (Notification.permission == 'granted') return;
+
+            Notification.requestPermission().then((permission) => {
+                if(permission != 'granted') {
+                    actionCapButton.checked = false;
+                }
+            })
+        }
+        
     }
 
     installSettingsPage() {
